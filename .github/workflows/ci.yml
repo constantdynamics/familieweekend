@@ -9,6 +9,11 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  # One run per branch: a new push or the pull request run replaces the older one (never on the default branch, so releases finish).
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: ${{ github.ref_name != github.event.repository.default_branch }}
+
 jobs:
   test:
     runs-on: ubuntu-latest
